@@ -1,0 +1,2 @@
+# go to phishing-detector folder using = cd phishing-detector
+# .\venv\Scripts\python app.py
