@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="AI-powered phishing website detection using machine learning. Instantly identify malicious URLs." />
+  <title>PhishGuard AI — Phishing Detection System</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+
+  <link rel="stylesheet" href="/static/css/style.css" />
+
+  <style>
+    /* Page-specific overrides */
+    .hero { padding-bottom: 0; }
+  </style>
+</head>
+<body>
+
+<!-- ── Animated Background ─────────────────────────────────── -->
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow-1"></div>
+<div class="bg-glow bg-glow-2"></div>
+
+<!-- ── Navbar ─────────────────────────────────────────────── -->
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="/" class="navbar-brand">
+      <div class="brand-icon">🛡️</div>
+      PhishGuard AI
+    </a>
+    <div class="navbar-links">
+      <a href="#features" class="nav-link">Features</a>
+      <a href="#recent" class="nav-link">History</a>
+      <a href="https://github.com" target="_blank" rel="noopener" class="nav-link">GitHub</a>
+      <span class="nav-badge">v{{ version }}</span>
+    </div>
+  </div>
+</nav>
+
+<!-- ── Page Wrapper ───────────────────────────────────────── -->
+<div class="page-wrapper">
+
+  <!-- ── Hero ─────────────────────────────────────────────── -->
+  <section class="hero">
+    <div class="container">
+
+      <div class="hero-badge">
+        <span>ML-Powered Threat Intelligence</span>
+      </div>
+
+      <h1 class="hero-title">
+        Detect Phishing Websites<br />
+        <span class="gradient-text">Instantly &amp; Accurately</span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Enterprise-grade URL analysis powered by Random Forest + Gradient Boosting.
+        Examine 47 security features across URL structure, content, and behaviour in seconds.
+      </p>
+
+      <!-- ── Scan Card ──────────────────────────────────────── -->
+      <div class="scan-card">
+        <form id="scanForm" autocomplete="off" novalidate>
+          <div class="input-group-custom">
+            <input
+              type="url"
+              id="urlInput"
+              name="url"
+              class="url-input"
+              placeholder="https://example.com"
+              maxlength="2048"
+              spellcheck="false"
+              autocorrect="off"
+              autocapitalize="off"
+            />
+            <button type="submit" class="btn-analyze" id="analyzeBtn">
+              <i class="bi bi-shield-check"></i>
+              Analyze
+            </button>
+          </div>
+
+          <div class="scan-meta">
+            <span class="scan-meta-item"><div class="dot"></div> Real-time ML analysis</span>
+            <span class="scan-meta-item"><div class="dot"></div> 47 security features</span>
+            <span class="scan-meta-item"><div class="dot"></div> Explainable AI output</span>
+            <span class="scan-meta-item"><div class="dot"></div> &lt;10 sec average scan</span>
+          </div>
+        </form>
+
+        <div id="alertBox" class="alert-box error" role="alert"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ── Result Injection Target ───────────────────────────── -->
+  <div id="resultContainer"></div>
+
+  <!-- ── Stats Strip ───────────────────────────────────────── -->
+  <section style="padding: 56px 0 0;">
+    <div class="container">
+      <div class="stats-strip">
+        <div class="stat-item">
+          <div class="stat-value" id="statTotal">—</div>
+          <div class="stat-label">Total Scans</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" style="color: var(--danger-light)" id="statPhishing">—</div>
+          <div class="stat-label">Phishing Caught</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" style="color: var(--success-light)" id="statLegit">—</div>
+          <div class="stat-label">Legitimate Sites</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-value" style="color: var(--warning)" id="statRate">—</div>
+          <div class="stat-label">Detection Rate</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Features Section ──────────────────────────────────── -->
+  <section class="features-section" id="features" style="padding-top:64px">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">How it works</div>
+        <h2 class="section-title">Comprehensive Security Analysis</h2>
+        <p class="section-desc">Every URL is evaluated across multiple security dimensions simultaneously.</p>
+      </div>
+
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">🔗</div>
+          <div class="feature-title">URL Structure Analysis</div>
+          <div class="feature-desc">Examines URL length, subdomains, entropy, special characters, and suspicious patterns.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌐</div>
+          <div class="feature-title">Content Inspection</div>
+          <div class="feature-desc">Fetches and analyses page HTML for forms, iframes, redirects, and obfuscation techniques.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🧠</div>
+          <div class="feature-title">ML Ensemble Model</div>
+          <div class="feature-desc">Voting classifier combining Random Forest + Gradient Boosting for maximum accuracy.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">💡</div>
+          <div class="feature-title">Explainable AI</div>
+          <div class="feature-desc">Every verdict comes with specific reasons — not just a label, but why it was flagged.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📊</div>
+          <div class="feature-title">Risk Scoring</div>
+          <div class="feature-desc">Graduated risk meter from Safe → Low → Medium → High → Critical with confidence scores.</div>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">📄</div>
+          <div class="feature-title">Scan Reports</div>
+          <div class="feature-desc">Download detailed security reports and export results for documentation.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ── Recent Scans ──────────────────────────────────────── -->
+  <section class="recent-section" id="recent" style="padding-top:48px">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-label">Scan history</div>
+        <h2 class="section-title">Recent Analyses</h2>
+        <p class="section-desc">Last 5 URLs scanned through this system.</p>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div class="panel-title">
+            <div class="panel-title-icon">🕒</div>
+            Recent Scans
+          </div>
+          <button class="btn-secondary" style="padding:5px 12px;font-size:0.78rem" onclick="loadRecentScans()">
+            <i class="bi bi-arrow-clockwise"></i> Refresh
+          </button>
+        </div>
+        <div class="panel-body" style="padding:0">
+          <table class="scan-table">
+            <thead>
+              <tr>
+                <th>URL</th>
+                <th>Verdict</th>
+                <th>Risk</th>
+                <th>Threat</th>
+                <th>Scanned At</th>
+              </tr>
+            </thead>
+            <tbody id="recentScansBody">
+              {% if recent_scans %}
+                {% for scan in recent_scans %}
+                <tr>
+                  <td class="url-cell" title="{{ scan.url | e }}">{{ scan.url | e }}</td>
+                  <td>
+                    <span class="badge {% if scan.prediction == 'Phishing' %}badge-phishing{% else %}badge-safe{% endif %}">
+                      {{ scan.prediction }}
+                    </span>
+                  </td>
+                  <td class="text-mono" style="font-size:0.82rem">{{ scan.risk_score }}%</td>
+                  <td><span class="badge badge-info">{{ scan.threat_level }}</span></td>
+                  <td style="color:var(--text-muted);font-size:0.78rem">{{ scan.scanned_at }}</td>
+                </tr>
+                {% endfor %}
+              {% else %}
+                <tr>
+                  <td colspan="5" style="padding:24px 16px;color:var(--text-muted);font-size:0.85rem;text-align:center">
+                    No scans yet — analyze a URL above to get started.
+                  </td>
+                </tr>
+              {% endif %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div><!-- /.page-wrapper -->
+
+<!-- ── Loading Overlay ───────────────────────────────────────── -->
+<div class="loading-overlay" id="loadingOverlay" aria-live="polite">
+  <div class="loading-scanner"></div>
+  <div class="loading-text">Scanning URL…</div>
+  <div class="loading-steps">
+    <div class="loading-step" data-step="0">
+      <div class="step-dot"></div>
+      <span>Validating URL structure</span>
+    </div>
+    <div class="loading-step" data-step="1">
+      <div class="step-dot"></div>
+      <span>Fetching website content</span>
+    </div>
+    <div class="loading-step" data-step="2">
+      <div class="step-dot"></div>
+      <span>Extracting security features</span>
+    </div>
+    <div class="loading-step" data-step="3">
+      <div class="step-dot"></div>
+      <span>Running ML classification</span>
+    </div>
+    <div class="loading-step" data-step="4">
+      <div class="step-dot"></div>
+      <span>Generating threat report</span>
+    </div>
+  </div>
+</div>
+
+<!-- ── Footer ────────────────────────────────────────────────── -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left">
+      <div class="brand-icon" style="width:28px;height:28px;font-size:13px">🛡️</div>
+      PhishGuard AI &nbsp;·&nbsp; v{{ version }} &nbsp;·&nbsp; Industrial Training Project
+    </div>
+    <div class="footer-links">
+      <a href="https://github.com" target="_blank" rel="noopener" class="footer-link">
+        <i class="bi bi-github"></i> GitHub
+      </a>
+      <a href="https://linkedin.com" target="_blank" rel="noopener" class="footer-link">
+        <i class="bi bi-linkedin"></i> LinkedIn
+      </a>
+      <span class="footer-link" style="cursor:default">
+        <i class="bi bi-cpu"></i> Cybersecurity AI
+      </span>
+    </div>
+  </div>
+</footer>
+
+<script src="/static/js/main.js"></script>
+</body>
+</html>

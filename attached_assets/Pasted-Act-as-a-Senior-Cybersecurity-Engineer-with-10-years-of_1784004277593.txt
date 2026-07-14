@@ -1,0 +1,548 @@
+Act as a Senior Cybersecurity Engineer with 10+ years of experience in Cybersecurity, Secure Software Development, Machine Learning, Python, Flask, and UI/UX Design.
+
+Your task is to build a COMPLETE, PROFESSIONAL, INDUSTRIAL TRAINING PROJECT named:
+
+"AI-Based Phishing Website Detection System"
+
+This project is for my 45-day Industrial Training in Cybersecurity.
+
+The final project should look like a real cybersecurity product rather than a college project.
+
+=================================================
+PROJECT GOAL
+=================================================
+
+Develop a Flask-based web application that detects whether a website is Legitimate or Phishing using a trained Machine Learning model.
+
+The project should be modular, clean, scalable, and follow good software engineering practices.
+
+=================================================
+TECH STACK
+=================================================
+
+Backend:
+- Python 3.11+
+- Flask
+- Scikit-Learn
+- Pandas
+- NumPy
+- Joblib
+- Requests
+- BeautifulSoup4
+
+Frontend:
+- HTML5
+- CSS3
+- Bootstrap 5
+- Vanilla JavaScript
+
+Database (optional)
+SQLite
+
+=================================================
+CURRENT STATUS
+=================================================
+
+I already have:
+
+dataset.csv
+
+model.pkl
+
+feature_extractor.py
+
+train_model.py
+
+prediction.py
+
+app.py
+
+templates folder
+
+static folder
+
+The ML model has already been trained and saved as:
+
+model.pkl
+
+The dataset contains website features instead of only URL features.
+
+The Flask app must load the saved model instead of retraining every time.
+
+=================================================
+FOLDER STRUCTURE
+=================================================
+
+Phishing-URL-Detector/
+
+│
+
+├── app.py
+
+├── prediction.py
+
+├── feature_extractor.py
+
+├── model.pkl
+
+├── dataset.csv
+
+├── requirements.txt
+
+│
+
+├── templates/
+
+│      index.html
+
+│      result.html
+
+│
+
+├── static/
+
+│      css/
+
+│      js/
+
+│      images/
+
+=================================================
+FEATURES
+=================================================
+
+Home Page
+
+Beautiful Hero Section
+
+Professional Navigation Bar
+
+Cybersecurity Theme
+
+Animated Background
+
+Gradient Colors
+
+Responsive Design
+
+Glassmorphism Cards
+
+Dark Theme
+
+Professional Icons
+
+Input box for Website URL
+
+Analyze button
+
+Loading animation while scanning
+
+=================================================
+BACKEND
+=================================================
+
+User enters URL
+
+↓
+
+Validate URL
+
+↓
+
+Fetch webpage using Requests
+
+↓
+
+Extract website features
+
+↓
+
+Load model.pkl
+
+↓
+
+Predict
+
+↓
+
+Return
+
+Safe
+
+Phishing
+
+Confidence Score
+
+=================================================
+RESULT PAGE
+=================================================
+
+Display:
+
+Website URL
+
+Prediction
+
+Confidence Score
+
+Risk Meter
+
+Detected Features
+
+Status Badge
+
+Green = Safe
+
+Red = Phishing
+
+=================================================
+RISK METER
+=================================================
+
+Create an animated circular gauge showing
+
+0%
+
+↓
+
+100%
+
+Example
+
+Risk Score
+
+89%
+
+High Risk
+
+=================================================
+FEATURE ANALYSIS CARD
+=================================================
+
+Display values like
+
+HTTPS
+
+Domain Length
+
+Subdomains
+
+Special Characters
+
+IP Address
+
+Suspicious Keywords
+
+Every feature should have
+
+Green Tick
+
+Red Cross
+
+=================================================
+EXPLAINABLE AI
+=================================================
+
+Instead of only displaying
+
+"Phishing"
+
+Explain WHY
+
+Example
+
+Reasons
+
+✓ Suspicious keyword detected
+
+✓ Multiple subdomains
+
+✓ URL too long
+
+✓ IP address used
+
+✓ Missing HTTPS
+
+=================================================
+ANIMATIONS
+=================================================
+
+Smooth fade-in animations
+
+Hover effects
+
+Glassmorphism
+
+Modern transitions
+
+Animated buttons
+
+Professional loader
+
+Typing animation
+
+Gradient glow
+
+=================================================
+UI DESIGN
+=================================================
+
+IMPORTANT
+
+Do NOT generate a generic AI-looking webpage.
+
+Avoid:
+
+Huge gradients everywhere
+
+Random neon effects
+
+Basic Bootstrap cards
+
+Plain forms
+
+The UI should look like a professionally designed SaaS cybersecurity dashboard.
+
+Take inspiration from:
+
+Cloudflare Dashboard
+
+Cisco Security
+
+CrowdStrike
+
+Microsoft Defender
+
+VirusTotal
+
+Hybrid Analysis
+
+IBM Security
+
+The interface should look like a real enterprise cybersecurity platform.
+
+Use:
+
+Clean spacing
+
+Professional typography
+
+Modern cards
+
+Soft shadows
+
+Rounded corners
+
+Subtle animations
+
+Professional iconography
+
+Proper white space
+
+Elegant color palette
+
+=================================================
+COLOR PALETTE
+=================================================
+
+Background
+
+#0F172A
+
+Cards
+
+#1E293B
+
+Accent
+
+#2563EB
+
+Danger
+
+#DC2626
+
+Success
+
+#16A34A
+
+Warning
+
+#F59E0B
+
+Text
+
+#F8FAFC
+
+=================================================
+NAVBAR
+=================================================
+
+Logo
+
+Shield Icon
+
+Project Name
+
+Home
+
+About
+
+GitHub
+
+=================================================
+HOME PAGE
+=================================================
+
+Large Hero
+
+Subtitle
+
+Professional call-to-action
+
+URL Input
+
+Analyze Button
+
+Security illustration
+
+=================================================
+FOOTER
+=================================================
+
+GitHub
+
+LinkedIn
+
+Made by
+
+Version
+
+=================================================
+ERROR HANDLING
+=================================================
+
+Invalid URL
+
+Connection Timeout
+
+Website not found
+
+SSL Error
+
+404
+
+500
+
+Display user-friendly messages.
+
+=================================================
+SECURITY
+=================================================
+
+Validate URLs
+
+Prevent XSS
+
+Escape HTML
+
+Limit input length
+
+Handle exceptions properly
+
+=================================================
+PROJECT QUALITY
+=================================================
+
+Follow PEP8
+
+Write clean code
+
+Use comments
+
+Separate CSS
+
+Separate JavaScript
+
+Use reusable functions
+
+No duplicate code
+
+=================================================
+BONUS FEATURES
+=================================================
+
+Recent Scan History
+
+Download PDF Report
+
+Export Results
+
+Dark/Light Toggle
+
+Scan Timer
+
+Typing Loader
+
+Threat Level Indicator
+
+=================================================
+README
+=================================================
+
+Generate a professional README containing
+
+Installation
+
+Requirements
+
+Screenshots
+
+Architecture
+
+Features
+
+Future Scope
+
+=================================================
+PROJECT REPORT
+=================================================
+
+Generate
+
+Abstract
+
+Objectives
+
+Methodology
+
+Architecture Diagram
+
+Flowchart
+
+Algorithm
+
+Screenshots
+
+Conclusion
+
+Future Scope
+
+=================================================
+IMPORTANT
+=================================================
+
+Do NOT produce placeholder code.
+
+Do NOT leave TODO comments.
+
+Implement every feature completely.
+
+Build the project as if it will be deployed to production.
+
+Write clean production-quality code.
+
+The frontend must NOT look AI-generated or like a typical student Bootstrap project.
+
+It should resemble a commercial cybersecurity dashboard used by enterprise security companies.
+
+Think like a Senior Cybersecurity Engineer and Senior Frontend Engineer while implementing this project.

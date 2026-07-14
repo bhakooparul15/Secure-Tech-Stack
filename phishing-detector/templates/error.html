@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Error {{ code }} — PhishGuard AI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+
+<div class="bg-grid"></div>
+<div class="bg-glow bg-glow-1"></div>
+
+<nav class="navbar">
+  <div class="navbar-inner">
+    <a href="/" class="navbar-brand">
+      <div class="brand-icon">🛡️</div>
+      PhishGuard AI
+    </a>
+  </div>
+</nav>
+
+<div class="page-wrapper">
+  <div class="error-page">
+    <div class="error-code">{{ code }}</div>
+    <h1 style="font-size:1.4rem;font-weight:700;letter-spacing:-0.02em;margin-bottom:8px">
+      {% if code == 404 %}Page Not Found{% elif code == 500 %}Internal Error{% else %}Error{% endif %}
+    </h1>
+    <p style="color:var(--text-secondary);font-size:0.95rem;max-width:420px">{{ message }}</p>
+    <a href="/" class="btn-analyze" style="margin-top:24px;text-decoration:none">
+      <i class="bi bi-house"></i> Back to Home
+    </a>
+  </div>
+</div>
+
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-left" style="font-size:0.82rem;color:var(--text-muted)">
+      PhishGuard AI &nbsp;·&nbsp; v{{ version }}
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
